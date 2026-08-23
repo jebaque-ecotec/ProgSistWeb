@@ -1,6 +1,6 @@
-# Programacion Sistemas Web
+# Programación Sistemas Web
 
-Repositorio Academico, aqui encontraras las clases recibidas de la materia ademas las tareas como los Proyectos Integradores.
+Repositorio Academico, aquí encontraras las clases recibidas de la materia ademas las tareas como los Proyectos Integradores.
 
 ## Tecnologias Usadas
 
