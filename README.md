@@ -1,5 +1,5 @@
 # Programación Sistemas Web
-
+Jessy Baque Arcia - Ingenieria en Sistemas Inteligentes
 Repositorio Academico, aquí encontraras las clases recibidas de la materia ademas las tareas como los Proyectos Integradores.
 
 ## Tecnologias Usadas
@@ -18,7 +18,7 @@ CSS
   
   
   
-\==>Proyecto Integrador 1.  
+\==>Proyecto Integrador 1 - Portafolio Personal.  
  ├── index.html  
  ├── stilo.css  
  └── /img  
