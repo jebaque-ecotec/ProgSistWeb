@@ -10,4 +10,19 @@ CSS
 ## Contenido Repositorio
 
 \==>Clases Diarias.  
-\==>Proyecto Integrador 1.
+ ├── index.html  
+ └── /css    
+         ├── diseno1.css  
+ └── /img  
+         ├── serviTI.webp  
+  
+  
+  
+\==>Proyecto Integrador 1.  
+ ├── index.html  
+ ├── stilo.css  
+ └── /img  
+             ├── perfil.jpg  
+             ├── proyecto1.jpg  
+             ├── proyecto2.jpg    
+             ├── proyecto3.jpg
