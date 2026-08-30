@@ -126,6 +126,26 @@ body.dark-mode .nav__link:hover {
 .section__title { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
 .section__subtitle { color: var(--color-text-light); margin-bottom: 32px; max-width: 600px; }
 
+
+.welcome-message {
+    background: #eef2ff;
+    color: var(--color-primary);
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 24px 0 0;
+    display: none;
+    font-family: var(--font-mono);
+}
+.welcome-message.visible {
+    display: block;
+}
+body.dark-mode .welcome-message {
+    background: #1e1b4b;
+    color: #a5b4fc;
+}
+
 .hero {
     display: flex;
     gap: 56px;
@@ -143,6 +163,7 @@ body.dark-mode .nav__link:hover {
     border-radius: 999px;
     margin-bottom: 16px;
 }
+body.dark-mode .hero__eyebrow { background: #1e1b4b; }
 .hero__title { font-size: 48px; line-height: 0.98; letter-spacing: -0.04em; margin-bottom: 20px; }
 .hero__highlight { color: var(--color-primary); }
 .hero__subtitle { font-size: 19px; color: var(--color-text-light); margin-bottom: 14px; max-width: 560px; }
@@ -150,6 +171,8 @@ body.dark-mode .nav__link:hover {
 .hero__actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .hero__image-wrapper { flex: 0 0 360px; position: relative; }
 .hero__image { width: 100%; height: 380px; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+.hero__image:hover { transform: scale(1.02); }
+
 .hero__badge {
     position: absolute;
     bottom: -14px;
@@ -162,6 +185,17 @@ body.dark-mode .nav__link:hover {
     border-radius: 999px;
     box-shadow: var(--shadow);
 }
+
+.hero__extra {
+    margin-top: 20px;
+    padding: 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 14px;
+    color: var(--color-text-light);
+}
+.hidden { display: none !important; }
 
 /* Diseño a pequeños botones seccion sobre mi*/
 .btn {

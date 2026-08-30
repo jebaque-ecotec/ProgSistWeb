@@ -14,25 +14,54 @@ const extraInfo = document.getElementById('extra-info');
 const projectCards = document.querySelectorAll('.card');
 const profileImage = document.getElementById('profile-image');
 
+// Claves para localStorage
+const THEME_KEY = 'jessy_portfolio_theme';
+const VISITOR_NAME_KEY = 'jessy_visitor_name';
+const VISIT_COUNT_KEY = 'jessy_visit_count';
 
+// Función 1: Inicializar tema desde localStorage
+function initializeTheme() {
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark') {
+        document.body.classList.add('dark-mode');
+        themeToggleButton.textContent = '☀️';
+    } else {
+        document.body.classList.remove('dark-mode');
+        themeToggleButton.textContent = '🌙';
+    }
+}
 
+// Función 2: Alternar modo oscuro y guardar preferencia
 function toggleTheme() {
     const isDarkMode = document.body.classList.contains('dark-mode');
     
     if (isDarkMode) {
         document.body.classList.remove('dark-mode');
         themeToggleButton.textContent = '🌙';
-        
+        localStorage.setItem(THEME_KEY, 'light');
     } else {
         document.body.classList.add('dark-mode');
         themeToggleButton.textContent = '☀️';
-        
+        localStorage.setItem(THEME_KEY, 'dark');
     }
 }
 
+// Función 3: Mostrar mensaje de bienvenida personalizado con localStorage
+function displayWelcomeMessage() {
+    const savedName = localStorage.getItem(VISITOR_NAME_KEY);
+    
+    if (savedName) {
+        welcomeMessage.textContent = `¡Hola de nuevo, ${savedName}! Gracias por volver a mi portafolio.`;
+        welcomeMessage.classList.add('visible');
+    }
+}
 
-themeToggleButton.addEventListener('click', toggleTheme);
-
+// Función 4: Guardar nombre del visitante
+function saveVisitorName(visitorName) {
+    if (visitorName) {
+        localStorage.setItem(VISITOR_NAME_KEY, visitorName);
+    }
+}
 
 // Función 5: Contador de visitas simulado con localStorage
 function updateVisitCounter() {
@@ -81,3 +110,62 @@ function validateContactForm(formData) {
 
     return { isValid, errorMessage };
 }
+
+// Función 7: Mostrar fecha actual - funcionalidad adicional
+function displayCurrentDate() {
+    const now = new Date();
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    const formattedDate = now.toLocaleDateString('es-EC', options);
+    currentDateElement.textContent = `Hoy es: ${formattedDate}`;
+}
+
+// Evento 1: click en toggle de tema
+themeToggleButton.addEventListener('click', toggleTheme);
+
+// Evento 2: submit del formulario con validación
+contactForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const formData = {
+        nombre: nameInput.value,
+        correo: emailInput.value,
+        mensaje: messageInput.value
+    };
+
+    const validationResult = validateContactForm(formData);
+
+    if (validationResult.isValid) {
+        // Guardar nombre en localStorage y mostrar confirmación - Manipulación del DOM 1 y 2
+        saveVisitorName(formData.nombre);
+        
+        formStatus.textContent = `¡Gracias ${formData.nombre}! Tu mensaje ha sido recibido. Te contactaré pronto.`;
+        formStatus.className = 'form__status form__status--success';
+        
+        // Actualizar mensaje de bienvenida dinámicamente
+        welcomeMessage.textContent = `¡Gracias por escribir, ${formData.nombre}!`;
+        welcomeMessage.classList.add('visible');
+
+        // Limpiar formulario después de 2 segundos
+        setTimeout(() => {
+            contactForm.reset();
+            formStatus.textContent = '';
+        }, 3000);
+    } else {
+        formStatus.textContent = validationResult.errorMessage;
+        formStatus.className = 'form__status form__status--error';
+    }
+});
+
+
+
+btnInfo.addEventListener('click', function() {
+    extraInfo.classList.toggle('hidden');
+    
+    if (extraInfo.classList.contains('hidden')) {
+        btnInfo.textContent = 'Más sobre mi enfoque';
+    } else {
+        btnInfo.textContent = 'Ocultar información';
+    }
+});
+
+
