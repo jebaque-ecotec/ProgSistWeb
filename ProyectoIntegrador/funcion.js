@@ -156,8 +156,30 @@ contactForm.addEventListener('submit', function(event) {
     }
 });
 
+// Evento 3: mouseover en tarjetas de proyecto - Manipulación del DOM
+projectCards.forEach((card) => {
+    card.addEventListener('mouseover', function() {
+        card.classList.add('card--active');
+    });
+
+    card.addEventListener('mouseout', function() {
+        card.classList.remove('card--active');
+    });
+
+    // Evento 4: click en tarjeta para mostrar info extra
+    card.addEventListener('click', function() {
+        const projectName = card.getAttribute('data-project');
+        console.log(`Proyecto seleccionado: ${projectName}`);
+        // Cambia sutilmente el estilo al hacer click
+        card.style.transform = 'scale(0.98)';
+        setTimeout(() => {
+            card.style.transform = '';
+        }, 150);
+    });
+});
 
 
+// Evento 5: click para mostrar/ocultar información adicional
 btnInfo.addEventListener('click', function() {
     extraInfo.classList.toggle('hidden');
     
@@ -168,4 +190,38 @@ btnInfo.addEventListener('click', function() {
     }
 });
 
+// Evento 6: input en tiempo real para quitar errores
+[nameInput, emailInput, messageInput].forEach((inputField) => {
+    inputField.addEventListener('input', function() {
+        inputField.classList.remove('form__input--error');
+        if (formStatus.classList.contains('form__status--error')) {
+            formStatus.textContent = '';
+        }
+    });
+});
 
+// Evento 7: scroll para botón volver al inicio - funcionalidad adicional
+window.addEventListener('scroll', function() {
+    if (window.scrollY > 400) {
+        backToTopButton.classList.remove('hidden');
+    } else {
+        backToTopButton.classList.add('hidden');
+    }
+});
+
+// Evento 8: click en volver al inicio
+backToTopButton.addEventListener('click', function() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+});
+
+// Inicialización al cargar la página
+document.addEventListener('DOMContentLoaded', function() {
+    initializeTheme();
+    displayWelcomeMessage();
+    updateVisitCounter();
+    displayCurrentDate();
+    console.log('Portafolio de Jessy Baque cargado correctamente');
+});
