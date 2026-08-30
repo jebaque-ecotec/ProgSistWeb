@@ -121,7 +121,7 @@
                 <span class="badge">HTML5 / CSS3 / Flexbox</span>
                 <span class="badge">Documentación técnica</span>
             </div>
-            <p class="habilidades__visitas">Visitas a este portafolio: </p>
+            <p class="habilidades__visitas">Visitas a este portafolio: <span id="visit-counter">0</span></p>
         </section>
 
 
@@ -134,10 +134,11 @@
                         <p class="contacto__dato"><strong>Email:</strong> je.baque@ecotec.edu.ec</p>
                         <p class="contacto__dato"><strong>Ubicación:</strong> Guayaquil, Ecuador</p>
                         <p class="contacto__dato"><strong>Disponibilidad:</strong> Remoto / Presencial</p>
+                        <p class="contacto__dato" id="current-date"></p>
                     </div>
                 </div>
 
-                <form class="form" action="#" method="post">
+                <form id="contact-form" class="form" action="#" method="post">
                     <div class="form__group">
                         <label class="form__label" for="nombre">Nombre</label>
                         <input class="form__input" type="text" id="nombre" name="nombre" placeholder="Ej: Jessy Baque" required>
@@ -155,7 +156,7 @@
 
                     <button class="btn form__btn" type="submit">Enviar mensaje</button>
                     <p id="form-status" class="form__status"></p>
-                    <p class="form__nota">Validación con JavaScript + guardado de nombre en localStorage.</p>
+                    <p class="form__nota">Validación con JavaScript; guardado de nombre en localStorage.</p>
                 </form>
             </div>
         </section>

@@ -15,7 +15,7 @@
     --shadow-hover: 0 12px 32px rgba(0,0,0,0.12);
 }
 
-/*modo oscuro*/
+/*modo oscuro-claro body*/
 body.dark-mode {
     --color-bg: #0f172a;
     --color-surface: #1e293b;
@@ -31,6 +31,7 @@ body {
     background-color: var(--color-bg);
     color: var(--color-text);
     line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /*Diseño del menu en el encabezado*/
@@ -42,7 +43,15 @@ body {
     position: sticky;
     top: 0;
     z-index: 20;
+    transition: background-color 0.3s ease;
 }
+
+/*modo oscuro - claro header*/
+body.dark-mode .header {
+    background: rgba(15,23,42,0.9);
+}
+
+
 .header__container {
     max-width: 1120px;
     margin: 0 auto;
@@ -79,6 +88,11 @@ body {
     background: #eef2ff;
     transform: translateY(-1px);
 }
+
+body.dark-mode .nav__link:hover {
+    background: #1e293b;
+}
+
 .nav__link--cta {
     background: var(--color-text);
     color: white;
@@ -87,6 +101,25 @@ body {
     background: var(--color-primary);
     color: white;
 }
+
+/*diseño al boton modo oscuro-calaro*/
+.theme-toggle {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    margin-left: 8px;
+}
+.theme-toggle:hover {
+    transform: scale(1.1);
+    border-color: var(--color-primary);
+}
+
+
 
 .main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 .section { padding: 88px 0; }
