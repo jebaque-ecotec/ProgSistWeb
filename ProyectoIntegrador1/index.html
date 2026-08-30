@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
     <head>
         <meta charset="UTF-8" />
         <title>Jessy Baque | Arquitecto de Soluciones TI</title>
@@ -8,6 +8,7 @@
 
     </head>
     <body>
+        <script src="script.js"></script>
     <header class="header">
         <div class="header__container">
             <h1 class="header__logo">Jessy Baque Arcia</h1>
@@ -16,6 +17,7 @@
                 <a class="nav__link" href="#proyectos">Proyectos</a>
                 <a class="nav__link" href="#habilidades">Habilidad</a>
                 <a class="nav__link nav__link--cta" href="#contacto">Contacto</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema">🌙</button>
             </nav>
         </div>
     </header>
@@ -45,7 +47,7 @@
             <h2 class="section__title">Proyectos Destacados</h2>
             <p class="section__subtitle">Casos reales donde arquitectura, operación y negocio se alinean.</p>
             
-            <div class="proyectos__grid">
+            <div class="proyectos__grid" data-project="networking">
                 <article class="card">
                     <img class="card__image" src="img/proyecto1.jpg" alt="Proyecto Networking Fundación Padre Damián">
                     <div class="card__body">
@@ -61,7 +63,7 @@
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card" data-project="servicedesk">
                     <img class="card__image" src="img/proyecto2.jpg" alt="Proyecto Mesa de Servicios a Centros Médicos">
                     <div class="card__body">
                         <span class="card__kicker">Operación · Service Desk</span>
@@ -76,7 +78,7 @@
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card" data-project="web">
                     <img class="card__image" src="img/proyecto3.jpg" alt="Proyecto Página Web Institucional Centro Médico">
                     <div class="card__body">
                         <span class="card__kicker">Web Institucional · UX</span>
@@ -119,6 +121,7 @@
                 <span class="badge">HTML5 / CSS3 / Flexbox</span>
                 <span class="badge">Documentación técnica</span>
             </div>
+            <p class="habilidades__visitas">Visitas a este portafolio: </p>
         </section>
 
 
@@ -151,7 +154,8 @@
                     </div>
 
                     <button class="btn form__btn" type="submit">Enviar mensaje</button>
-                    <p class="form__nota">Formulario visual.</p>
+                    <p id="form-status" class="form__status"></p>
+                    <p class="form__nota">Validación con JavaScript + guardado de nombre en localStorage.</p>
                 </form>
             </div>
         </section>
