@@ -1,11 +1,11 @@
 # Programación Sistemas Web
-Jessy Baque Arcia - Ingenieria en Sistemas Inteligentes
-Repositorio Academico, aquí encontraras las clases recibidas de la materia ademas las tareas como los Proyectos Integradores.
+
+Jessy Baque Arcia - Ingenieria en Sistemas Inteligentes Repositorio Academico, aquí encontraras las clases recibidas de la materia ademas las tareas como los Proyectos Integradores.
 
 ## Tecnologias Usadas
 
 HTML  
-CSS
+CSS  
 JavaScript
 
 ## Contenido Repositorio
@@ -15,15 +15,16 @@ JavaScript
  └── /css    
          ├── diseno1.css  
  └── /img  
-         ├── serviTI.webp  
-  
+         ├── serviTI.webp
+
 Se cambio nombre de carpeta asi tener directorio unico de proyectos.  
-Version 1 - Portafolio Personal con formulario estatico.
-Version 2 - Porfafolio Personal con JS, formulario localstorage, validaciones, modo oscuro-claro y más.
-\==>Proyecto Integrador - Portafolio Personal   
+Version 1 - Portafolio Personal con formulario estático.  
+Version 2 - Porfafolio Personal con JS, formulario localstorage, validaciones, modo oscuro-claro, contador de visitas, mensaje de Bienvenida y más.
+
+\==>Proyecto Integrador.  
  ├── index.html  
- ├── stilo.css
- ├── funcion.js
+ ├── stilo.css  
+ ├── funcion.js  
  └── /img  
              ├── perfil.jpg  
              ├── proyecto1.jpg  
