@@ -200,22 +200,6 @@ btnInfo.addEventListener('click', function() {
     });
 });
 
-// Evento 7: scroll para botón volver al inicio - funcionalidad adicional
-window.addEventListener('scroll', function() {
-    if (window.scrollY > 400) {
-        backToTopButton.classList.remove('hidden');
-    } else {
-        backToTopButton.classList.add('hidden');
-    }
-});
-
-// Evento 8: click en volver al inicio
-backToTopButton.addEventListener('click', function() {
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
-});
 
 // Inicialización al cargar la página
 document.addEventListener('DOMContentLoaded', function() {

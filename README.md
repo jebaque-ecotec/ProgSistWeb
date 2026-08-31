@@ -6,6 +6,7 @@ Repositorio Academico, aquí encontraras las clases recibidas de la materia adem
 
 HTML  
 CSS
+JavaScript
 
 ## Contenido Repositorio
 
@@ -16,11 +17,13 @@ CSS
  └── /img  
          ├── serviTI.webp  
   
-  
-  
-\==>Proyecto Integrador 1 - Portafolio Personal.  
+Se cambio nombre de carpeta asi tener directorio unico de proyectos.  
+Version 1 - Portafolio Personal con formulario estatico.
+Version 2 - Porfafolio Personal con JS, formulario localstorage, validaciones, modo oscuro-claro y más.
+\==>Proyecto Integrador - Portafolio Personal   
  ├── index.html  
- ├── stilo.css  
+ ├── stilo.css
+ ├── funcion.js
  └── /img  
              ├── perfil.jpg  
              ├── proyecto1.jpg  
